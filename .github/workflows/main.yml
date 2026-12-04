@@ -1,0 +1,23 @@
+name: 每日自动同步贵阳观山湖区天气
+
+on:
+  schedule:
+    # UTC 13:00 = 北京时间每天 21:00 自动运行
+    - cron: '0 13 * * *'
+  # 允许在 GitHub 网页端手动点击「Run workflow」立即测试
+  workflow_dispatch:
+
+jobs:
+  sync-weather:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 抓取官方天气并写入 Supabase
+        run: node scripts/sync-weather.mjs
